@@ -42,9 +42,9 @@ Use of the Mobile Ads SDK and creation of an AdMob account will be shown in this
 After installing Android Studio, go ahead and create a new project. Select an empty activity from the list of available activities. Next, name your new demo app whatever you like, make sure the language is set to Kotlin, and finally the Minimum SDK **must be set to at least API 16 (Jelly Bean).** Since you will now be opened on the screen containing your main activity, add this single line of code to your activity's onCreate method and import the following module at the top of your file: 
 
 ```kt
-import com.google.android.gms.ads.MobileAds;
-...
-MobileAds.initialize(this) {}
+import com.google.android.gms.ads.MobileAds; // Place this import statement at the top
+
+MobileAds.initialize(this) {} // Place this code snippet in the onCreate method in your main activity
 ```
 
 Although the Mobile Ads SDK site details which dependencies are necessary to implement ads, the full dependency list for this demo app can be found below, as well as which specific lines are **necessary** to run the mobile ads. These will be placed in your app's build.gradle
@@ -64,11 +64,13 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+
 }
 ```
 This line is specifically what you will need in your dependencies `implementation 'com.google.android.gms:play-services-ads:20.0.0'`
 
 Also make sure in your Android Manifest file to add a meta-data block which will look like this
+
 ```xml
 <meta-data
     android:name="com.google.android.gms.ads.APPLICATION_ID"
