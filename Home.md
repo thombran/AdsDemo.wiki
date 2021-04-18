@@ -15,6 +15,7 @@ Although there are more ad types such as Native and others which are currently b
 ![Banner Ad](https://i.imgur.com/0VZ1xJV.jpg)) ![Interstitial Ad](https://i.imgur.com/KM2nMVP.jpg))
 
 ## Getting Started
+
 ### Android Studio Specifications
 * Android Studio 4.1.3
 * Build #AI-201.8743.12.41.7199119, built on March 10, 2021
@@ -25,6 +26,18 @@ Although there are more ad types such as Native and others which are currently b
 * Non-Bundled Plugins: org.jetbrains.kotlin
 
 [Android Studio Download](https://developer.android.com/studio)
+
+[Mobile Ads SDK Documentation](https://developers.google.com/admob/android/quick-start)
+
+### Mobile Ads SDK Prerequisites
+* Android Studio 3.2 or higher (link above)
+* Minimum SDK version 16 or higher in application
+* Compiled SDK version 28 or higher in application
+* Google [AdMob](https://support.google.com/admob/answer/7356219?visit_id=637543754158179286-933324737&rd=1) account 
+
+[How to setup an app in AdMob](https://support.google.com/admob/answer/9989980?visit_id=637543754158179286-933324737&rd=1)
+
+Use of the Mobile Ads SDK and creation of an AdMob account will be shown in this tutorial, however it is still important to have the documentation at your disposal if needed. 
 
 ## Step-by-step Guide
 
