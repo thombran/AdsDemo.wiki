@@ -39,6 +39,14 @@ Although there are more ad types such as Native and others which are currently b
 
 Use of the Mobile Ads SDK and creation of an AdMob account will be shown in this tutorial, however it is still important to have the documentation at your disposal if needed. 
 
+After installing Android Studio, go ahead and create a new project. Select an empty activity from the list of available activities. Next, name your new demo app whatever you like, make sure the language is set to Kotlin, and finally the Minimum SDK **must be set to at least API 16 (Jelly Bean).** Since you will now be opened on the screen containing your main activity, add this single line of code to your activity's onCreate method and import the following module at the top of your file: 
+
+```kt
+import com.google.android.gms.ads.MobileAds;
+...
+MobileAds.initialize(this) {}
+```
+
 Although the Mobile Ads SDK site details which dependencies are necessary to implement ads, the full dependency list for this demo app can be found below, as well as which specific lines are **necessary** to run the mobile ads. These will be placed in your app's build.gradle
 
 ```kt
