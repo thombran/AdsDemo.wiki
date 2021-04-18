@@ -14,9 +14,17 @@ Although there are more ad types such as Native and others which are currently b
 
 ![Banner Ad](https://i.imgur.com/0VZ1xJV.jpg)) ![Interstitial Ad](https://i.imgur.com/KM2nMVP.jpg))
 
-
-
 ## Getting Started
+### Android Studio Specifications
+Android Studio 4.1.3
+Build #AI-201.8743.12.41.7199119, built on March 10, 2021
+Runtime version: 1.8.0_242-release-1644-b01 amd64
+VM: OpenJDK 64-Bit Server VM by JetBrains s.r.o
+Windows 10 10.0
+GC: ParNew, ConcurrentMarkSweep
+Non-Bundled Plugins: org.jetbrains.kotlin
+### Download link 
+[Android Studio](https://developer.android.com/studio)
 
 ## Step-by-step Guide
 
