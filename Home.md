@@ -40,7 +40,7 @@ Although there are more ad types such as Native and others which are currently b
 Use of the Mobile Ads SDK and creation of an AdMob account will be shown in this tutorial, however it is still important to have the documentation at your disposal if needed. 
 
 Although the Mobile Ads SDK site details which dependencies are necessary to implement ads, the full dependency list for this demo app can be found below, as well as which specific lines are **necessary** to run the mobile ads. 
-```
+```kt
 dependencies {
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
@@ -57,6 +57,17 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
 }
 ```
+This line is specifically what you will need in your dependencies `implementation 'com.google.android.gms:play-services-ads:20.0.0'`
+
+Also make sure in your Android Manifest file to add a meta-data block which will look like this
+```xml
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-3940256099942544~3347511713"/>
+```
+
+The value given under `android:value` is just a sample ID given by Google, so you will want to replace this with your own AdMob app ID, which will be detailed later in this tutorial. 
+
 ## Step-by-step Guide
 
 ## Further Discussion & Conclusion
