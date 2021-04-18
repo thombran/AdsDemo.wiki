@@ -10,7 +10,7 @@ For this project, we focused on learning more about the Google Mobile Ads SDK (A
 
 Although there are more ad types such as Native and others which are currently being tested, they are beyond the scope of this tutorial. The goal of this tutorial is to make the reader more familiar with Mobile Ads SDK concepts and get the reader up-and-running with basic ads in their app(s). Additionally, this tutorial will cover the basics of creating an AdMob account as well as managing AdMob app IDs, which will be necessary for a production application. Below you can find screenshots which show the types of ads we will be implementing in this tutorial. 
 
-![]([Imgur](https://i.imgur.com/KM2nMVP.jpg))
+![Banner Ad](https://i.imgur.com/KM2nMVP.jpg))
 
 ![Interstitial Ad](https://imgur.com/KM2nMVP)
 
