@@ -130,7 +130,7 @@ Believe it or not, we are basically halfway done at this point! Next we are goin
             exAdView.loadAd(adRequest)
 ```
 
-The final step you need to complete is to add an AdListener object to your AdView reference. This can be done with `AdView.adListener = object : AdListener() {}`. Inside the curly braces to the AdListener object creation, you will want to override the various built-in methods such as onAdLoaded() and onAdFailedToLoad(). Although for the purposes of this tutorial you do not need to implement these methods, in a production app you will want to implement logic accordingly. Here is what our demo app code looks like, for comparison:
+One of the final steps you need to complete is to add an AdListener object to your AdView reference. This can be done with `AdView.adListener = object : AdListener() {}`. Inside the curly braces to the AdListener object creation, you will want to override the various built-in methods such as onAdLoaded() and onAdFailedToLoad(). Although for the purposes of this tutorial you do not need to implement these methods, in a production app you will want to implement logic accordingly. Here is what our demo app code looks like, for comparison:
 
 ```kt
 MobileAds.initialize(this) // Start up mobile ad service for this activity
@@ -168,6 +168,16 @@ MobileAds.initialize(this) // Start up mobile ad service for this activity
             }
         }
 ```
+
+Finally, you need to add Google's placeholder ad unit ID to your AdView element within your layout XML file, as well as specify the ad size as "BANNER". Open your main activity's layout in code format instead of the design layout, and find where your AdView resides. Add these few lines of code within the AdView XML section and you will be good to go!
+
+```xml
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    ads:adSize="BANNER"
+    ads:adUnitId="ca-app-pub-3940256099942544/6300978111"
+```
+
+As mentioned previously, for a production app you will want to replace the adUnitId with your own from the AdMob website, however we will cover this late on in the tutorial. 
 
 At this point your app should be able to successfully load and display a banner ad when the user clicks the button, so go ahead and try building your app!
 
