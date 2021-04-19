@@ -105,7 +105,7 @@ After you finish here, you will be met with the overview screen for your new app
 
 We will refer back to your Google AdMob account later in this tutorial once we have completed coding the demo application, as ad unit IDs will be needed for actual ads to be displayed. 
 
-_Special note here that it is important you do not use your actual unit IDs until your app is published to the app store, otherwise your account may be suspended!_
+_\*Special note here that it is important you do not use your actual unit IDs until your app is published to the app store, otherwise your account may be suspended!\*_
 
 
 ## Further Discussion & Conclusion
