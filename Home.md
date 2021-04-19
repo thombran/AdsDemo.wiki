@@ -218,7 +218,9 @@ To begin, you will want to add a static/const value correlating to the ad unit I
 `"ca-app-pub-3940256099942544/1033173712"`. Additionally, at the top of your new activity you will want to add a line of code to hold a reference to the ads you load:
 
 ```kt
-private var interstitialAd: InterstitialAd? = null
+class InterstitialActivity : AppCompatActivity() {
+    private var interstitialAd: InterstitialAd? = null
+    private final var TAG = "InterstitialActivity"
 ```
 
 As before, you will also need to call `MobileAds.initialize(this) {}` in your onCreate method in order to start loading ads for this activity. 
