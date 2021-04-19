@@ -321,8 +321,136 @@ As you can see in the code above, you will also want to call `loadAd()` in your 
         }
 ```
 
-As you can see, there are many ways to implement interstitial ads, and they are great because they allow for seamless transitions into advertisements at natural points within your application. 
+As you can see, there are many ways to implement interstitial ads, and they are great because they allow for seamless transitions into advertisements at natural points within your application. As with banner ads, it is also possible for the user to tap/interact with the ad, or close it right away.
 
 ### Creating Our Demo App - Rewarded Ads
+
+The last type of ad that will be covered in this tutorial is rewarded ads. Rewarded ads give users the power to decide when _they_ want to watch ads, instead of the other way around. This allows for a better user experience, and in turn the developer can _reward_, as the name implies, the user with in-app incentives for watching the ad. 
+
+The implementation of rewarded ads is very similar to interstitial ads, including the use of load and show functions, however the biggest difference is you will also need to implement an `OnUserEarnedRewardListener()`. This listener is what will actually give the user their reward upon completely watching an advertisement. In this section of the tutorial/demo app, you will once again implement a small "game" where the user taps a button to increase their score, which is displayed above the button. In addition, add a second button at the bottom of the screen, which will show the user an ad and reward them accordingly, when requested by the user. 
+
+![Example reward activity layout](https://i.imgur.com/G7axAH2.jpg)
+
+Don't forget to add the `MobileAds.initialize(this)` line of code in the `onCreate()` method of your activity. Additionally, you will need to set up a (empty for now) reference to a RewardAd at the top of your activity.
+
+```kt
+class RewardedActivity : AppCompatActivity() {
+
+    private var rewardedAd: RewardedAd? = null // RewardAd reference
+    private final var TAG = "RewardedActivity" // Used for logging
+    private var rewardText: TextView? = null // The text which shows the user score
+
+    @SuppressLint("SetTextI18n")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_rewarded)
+
+        MobileAds.initialize(this) // Start up mobile ad service for this activity
+```
+
+Now that you have your layout and initial code setup, let's move on to implementing the functions to load and show a rewarded ad. Your `loadAd()` function for this activity is going to look very similar to the one created for interstitial ads, except the load method called on the RewardedAd object has slightly different parameters. Also note that you can hold your ad unit ID as a const in your code, but in the snippet below the ID was passed directly to the method:
+
+```kt
+     /**
+     * Helper function to load rewarded ads, which includes basic error handling.
+     * If ad is successfully loaded from Google servers, rewardedAd variable is set accordingly
+     */
+    private fun loadRewardAd() {
+        val adRequest = AdRequest.Builder().build()
+
+        RewardedAd.load(this, "ca-app-pub-3940256099942544/5224354917", adRequest, object :
+                RewardedAdLoadCallback() {
+            override fun onAdFailedToLoad(p0: LoadAdError) {
+                Log.d(TAG, "Ad failed to load with error: $p0")
+                rewardedAd = null
+            }
+
+            override fun onAdLoaded(p0: RewardedAd) {
+                Log.d(TAG, "Ad loaded successfully")
+                rewardedAd = p0
+            }
+        })
+    }
+```
+
+In your `showAd()` function, you will once again want to check that your activity's RewardAd value is not null. From here, you can call `show()` on your RewardAd object, and create the `OnUserEarnedRewardListener()` which will actually reward the user after they watch the ad. In this tutorial, we will reward the user with an additional 100 "count" to the amount of times they have tapped the button. If the user does not finish watching the ad, they will not get the reward. 
+
+```kt
+     /**
+     * Function to actually display the rewarded ad when appropriate. Rewards user with a small
+     * amount of extra click to their total amount displayed on the screen
+     */
+    @SuppressLint("SetTextI18n")
+    private fun showRewardAd() {
+        if (rewardedAd != null) {
+            rewardedAd?.show(this, OnUserEarnedRewardListener() {
+                Log.d(TAG, "User reward earned")
+                rewardText?.tag = rewardText?.tag.toString().toInt() + 100 // This is the reward
+                rewardText?.text = "Current count: ${rewardText?.tag}"
+                Toast.makeText(this, "Your reward has been given",
+                    Toast.LENGTH_SHORT).show()
+            })
+        }
+    }
+```
+
+Finally, add a `FullScreenContentCallback` object to your RewardAd's `fullScreenContentCallback` property. Also add the logic for tapping the increment button, and call the `showAd()` method when the user taps the button at the bottom of the screen. Your code should look similar to below:
+
+```kt
+override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_rewarded)
+
+        MobileAds.initialize(this) // Start up mobile ad service for this activity
+        loadRewardAd() // Load a reward ad before user beings interaction
+
+        // Setup the callback for loading a rewarded ad
+        rewardedAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
+
+            override fun onAdDismissedFullScreenContent() {
+                Log.d(TAG, "Ad was dismissed")
+            }
+
+            override fun onAdFailedToShowFullScreenContent(p0: AdError) {
+                Log.d(TAG, "Ad failed to load with error: $p0")
+            }
+
+            override fun onAdShowedFullScreenContent() {
+                Log.d(TAG, "Ad loaded successfully")
+            }
+        }
+
+        // When increment button is pressed, simply increase count by 1
+        val rewardIncButton = findViewById<Button>(R.id.rewardIncButton)
+        rewardText = findViewById(R.id.rewardText)
+        rewardText?.tag = 0
+        rewardIncButton.setOnClickListener {
+            rewardText?.tag = rewardText?.tag.toString().toInt() + 1
+            rewardText?.text = "Current count: ${rewardText?.tag}"
+        }
+
+        // When reward button is pressed, display rewarded ad to user
+        val rewardButton = findViewById<Button>(R.id.rewardButton)
+        rewardButton.setOnClickListener {
+            showRewardAd()
+        }
+    }
+```
+
+If you start up your app again, you should now be able to display a rewarded ad whenever you want! It is also possible to implement rewarded ads as interstitial ads (currently in open beta) which periodically show up without being explicitly opt-in for the user. As you can see, rewarded ads are a great way to make sure your users' experience is uninterrupted, and also allow them to receive incentives for watching advertisements. 
+
+At this point you should be able to transition between the three activities in your app and load each of the three ad types detailed in this tutorial. If you have any issues with building your demo app, feel free to reference the code in this repo, or pull down the entire project.
+
+Before finishing this tutorial with the final discussion, let's explore how to create ad unit IDs for your application through AdMob's website. Head on over to AdMob and login with your Google account. Next, from the left-hand-side of the page select Apps -> Your App Name. Click on "Ad Units" in the subsequent list underneath your app name, and then click the blue "Add ad unit" button in the center of the page.
+
+![AdMob app sidebar menu](https://i.imgur.com/RUMqIdl.jpg) ![Add ad unit button main page](https://i.imgur.com/W0nBRrI.jpg)
+
+You will now be presented with an overview of the ad unit types you can create an ID for in your application. The process for all of these will be the same, so go ahead and click on interstitial (or any other type you want to create real ads for). Next, you will be presented to add a name for your newly created ad unit. This screen will also allow you to setup advanced settings such as "frequency capping", or the type of ads allowed on your new ad unit. If you click "Create ad unit", you will be shown your new ad unit ID as well as your app ID. This is the ID you will want to use for you adUnit variables within your production code instead of the ones provided by Google.
+
+![Types of ads screen](https://i.imgur.com/zWXMQ3R.jpg)
+
+![Create ad unit screen](https://i.imgur.com/J5niRvF.jpg)
+
+Read on below if you would like more information regarding resources on the other ad types and more!
 
 ## Further Discussion & Conclusion
