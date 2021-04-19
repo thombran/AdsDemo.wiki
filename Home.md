@@ -107,5 +107,22 @@ We will refer back to your Google AdMob account later in this tutorial once we h
 
 _\*Special note here that it is important you do not use your actual unit IDs until your app is published to the app store, otherwise your account may be suspended!\*_
 
+### Creating Our Demo App
+In the first part of this tutorial/demo app, we are going to focus on _banner ads_. Banner ads allow us, as the name implies, to implement persistent ads within fragments or activities in our application. Typically you will see these kinds of ads persisting at the top or bottom of the phone screen. They can be interacted with, and will usually lead the user to the advertisers website or application page on the app store. Additionally, Google offers subtypes of banners, including SMART banners, which will also be demonstrated in this tutorial.
+
+Instead of simply displaying the banner ad all the time, we can also dynamically implement them with view elements such as buttons (or whatever creative way you can imagine!), as will be the case in this tutorial. Since we already added the `MobileAds.initialize(this)` line of code, go ahead and add a button to your activity screen. You will also want to add an "AdView" view element to your layout, which can be found in the Palette under Google -> AdView. Make sure your AdView's visibility status is set to "Invisible" when the application is started.
+
+![Adding an ad view to activity layout](https://i.imgur.com/oUALXpL.jpg) ![Palette view](https://i.imgur.com/zQNqICt.jpg)
+
+Believe it or not, we are basically halfway done at this point! Next we are going to want to set up the logic in our Kotlin code to actually load and display the ad when we want. Note that if you simply wanted to display banner ads all the time, you could write all of this code within the `onCreate()` method. Head back to your main activity file and add a reference to your button. Next, add a click listener and grab references to the AdView you added in the layout. You will also want to now set the ad's visibility property to `VISIBLE`. To actually load the banner ad, create an adRequest with 
+`adRequest = AdRequest.Builder().build()` and then using the reference to your AdView call `AdVew.loadAd(adRequest)`. Your code should look similar to the snippet below:
+
+![Button code snippet](https://i.imgur.com/OibL6FS.jpg)
+
+The final step you need to complete is to add an AdListener object to your AdView reference. This can be done with `AdView.adListener = object : AdListener() {}`. Inside the curly braces to the AdListener object creation, you will want to override the various built-in methods such as onAdLoaded() and onAdFailedToLoad(). Although for the purposes of this tutorial you do not need to implement these methods, in a production app you will want to implement logic accordingly. Here is what our demo app code looks like, for comparison:
+
+![Code logic for loading an ad](https://i.imgur.com/fOcVv9r.jpg)
+
+At this point your app should be able to successfully load and display a banner ad when the user clicks the button, so go ahead and try building your app!
 
 ## Further Discussion & Conclusion
