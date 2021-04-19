@@ -227,7 +227,7 @@ As before, you will also need to call `MobileAds.initialize(this) {}` in your on
 Before we can start showing interstitial ads in our activity, you will first want to implement two functions to handle to logic for loading and displaying the ads. First, implement a function `loadAd()` which creates an adRequest object and calls load() on your interstitial ad reference you created at the beginning of this section. An example of such an implementation is as follows:
 
 ```kt
-/**
+     /**
      * Helper function to load the interstitial ad, which includes nested methods to handle errors
      */
     private fun loadAd() {
@@ -254,7 +254,7 @@ As you can see in the code above, one of the arguments for the load method is a 
 Next, implement a helper function to actually display your loaded interstitial ads. In this new function, you will want to do a check to see if your interstitial ad reference is null. If it is not, you can assign its `fullScreenContentCallback` property to a new FullScreenContentCallback object and override the appropriate functions, including `onAdFailedToShowFullScreenContent()`, `onAdDismissedFullScreenContent()`, and `onAdShowedFullscreenContent()`. Make sure you set your interstitial ad reference to null in that last method to avoid a loop of loading ads. Additonaally, call loadAd() when the fullscreen ad is dismissed so that another ad can be prepared for the user. An example of such an implementation can again be found as follows:
 
 ```kt
-/**
+     /**
      * Function which actually displays the interstitial ad on the screen. Also includes nested
      * functions to handle various errors (implementation details were left empty purposely)
      */
