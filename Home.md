@@ -283,7 +283,7 @@ Next, implement a helper function to actually display your loaded interstitial a
 
 The last thing you need to do is implement some basic functionality into your activity to utilize these new ad methods. For the sake of getting used to the concept of ads of this type, lets add a single button to our layout, which subsequently will increase the count of a text view situated above the button in the layout:
 
-![Increment button with text view](https://i.imgur.com/ow0F8gp.png)
+![Increment button with text view](https://i.imgur.com/p2h31Uq.jpg)
 
 Finally, add a listener to your button, and add logic so that once the user has tapped the button 10 or 20 times, an interstitial ad will be displayed. 
 
