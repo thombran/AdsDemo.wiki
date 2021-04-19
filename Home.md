@@ -117,11 +117,57 @@ Instead of simply displaying the banner ad all the time, we can also dynamically
 Believe it or not, we are basically halfway done at this point! Next we are going to want to set up the logic in our Kotlin code to actually load and display the ad when we want. Note that if you simply wanted to display banner ads all the time, you could write all of this code within the `onCreate()` method. Head back to your main activity file and add a reference to your button. Next, add a click listener and grab references to the AdView you added in the layout. You will also want to now set the ad's visibility property to `VISIBLE`. To actually load the banner ad, create an adRequest with 
 `adRequest = AdRequest.Builder().build()` and then using the reference to your AdView call `AdVew.loadAd(adRequest)`. Your code should look similar to the snippet below:
 
-![Button code snippet](https://i.imgur.com/OibL6FS.jpg)
+```kt
+ MobileAds.initialize(this) // Start up mobile ad service for this activity
+
+        val adButton = findViewById<Button>(R.id.adButton)
+
+        // Every time the button is pressed, a new ad should be loaded in the standard banner format
+        adButton.setOnClickListener {
+            val exAdView = findViewById<AdView>(R.id.exAd)
+            exAdView.visibility = VISIBLE
+            val adRequest = AdRequest.Builder().build()
+            exAdView.loadAd(adRequest)
+```
 
 The final step you need to complete is to add an AdListener object to your AdView reference. This can be done with `AdView.adListener = object : AdListener() {}`. Inside the curly braces to the AdListener object creation, you will want to override the various built-in methods such as onAdLoaded() and onAdFailedToLoad(). Although for the purposes of this tutorial you do not need to implement these methods, in a production app you will want to implement logic accordingly. Here is what our demo app code looks like, for comparison:
 
-![Code logic for loading an ad](https://i.imgur.com/fOcVv9r.jpg)
+```kt
+MobileAds.initialize(this) // Start up mobile ad service for this activity
+
+        val adButton = findViewById<Button>(R.id.adButton)
+
+        // Every time the button is pressed, a new ad should be loaded in the standard banner format
+        adButton.setOnClickListener {
+            val exAdView = findViewById<AdView>(R.id.exAd)
+            exAdView.visibility = VISIBLE
+            val adRequest = AdRequest.Builder().build()
+            exAdView.loadAd(adRequest)
+
+            exAdView.adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    Toast.makeText(it.context, "The ad loaded successfully!", Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    Toast.makeText(it.context, "The ad failed to load", Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onAdOpened() {
+                    // Code to be executed when an ad opens an overlay that
+                    // covers the screen.
+                }
+
+                override fun onAdClicked() {
+                    Toast.makeText(it.context, "You selected the ad!", Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onAdClosed() {
+                    Toast.makeText(it.context, "You closed the ad!", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+```
 
 At this point your app should be able to successfully load and display a banner ad when the user clicks the button, so go ahead and try building your app!
 
