@@ -454,3 +454,19 @@ You will now be presented with an overview of the ad unit types you can create a
 Read on below if you would like more information regarding resources on the other ad types and more!
 
 ## Further Discussion & Conclusion
+
+In this tutorial, we covered the basics of the Google Mobile Ads SDK including how to setup an AdMob account and getting started with an Android Kotlin project to code the demo app. The tutorial demonstrated how to implement (and examples of how to use) various ad types, including Banner, Interstitial, and Rewarded. 
+
+In addition to the aforementioned ad types, developers can also implement [native ads,](https://developers.google.com/admob/android/native/start) [rewarded interstitial](https://developers.google.com/admob/android/rewarded-interstitial), or [app open ads.](https://developers.google.com/admob/android/app-open-ads)
+
+Google also offers a plethora of additional resources, including documentation on [ad load erros](https://developers.google.com/admob/android/app-open-ads). Another powerful feature of the Mobile Ads SDK Google offers is something called mediation. [Mediation](https://developers.google.com/admob/android/mediate) allows for developers to send ad requests to multiple ad providers, including third-party ones. Speaking of which, here is a list of some of top alternatives to Google's Mobile Ad platform for Android:
+
+* [Facebook Audience Network](https://www.facebook.com/audiencenetwork/getting-started)
+* [Unity Ads SDK](https://create.unity3d.com/monetization-sdk-demo?utm_source=google&utm_medium=cpc&utm_campaign=Search%3EGMM%3ENA%3EGames%3EMonetization_CC3022&gclid=Cj0KCQjw1PSDBhDbARIsAPeTqrcpas50hzFm1dBkzBOXj9PSG4XRj2mzhjCX75dtb0b2hUmHCaNtx-saAlBKEALw_wcB#)
+* [Mobfox SDK](https://mobfox.atlassian.net/wiki/spaces/PUMD/pages/354156703/Integrate+via+SDK)
+* [MoPub SDK](https://developers.mopub.com/publishers/)
+* [Additional alternatives](https://www.g2.com/products/google-admob/competitors/alternatives)
+
+Also, don't forget that AdMob offers a lot of [powerful tools](https://support.google.com/admob/answer/7356426?hl=en&ref_topic=7383088#zippy=) to help you maximize monetization with your advertisements, and help you keep track of user metrics.
+
+Although the code for the demonstration app is here in the repository, a direct link to the code can be found here: [Code](https://github.com/thombran/AdsDemo)
