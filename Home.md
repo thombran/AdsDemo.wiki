@@ -81,4 +81,31 @@ The value given under `android:value` is just a sample ID given by Google, so yo
 
 ## Step-by-step Guide
 
+### AdMob Account Creation
+
+Before getting started with our Mobile Ads SDK demo (or personal project), you will want to go to [the AdMob website and create an account.](https://apps.admob.com/signup?utm_medium=et&utm_source=internal&utm_campaign=2019-admob-gbl-helpcentre-sign-up-for-admob) The website will prompt you to sign-in with a Google account, and fill in basic details such as time zone and billing currency. 
+
+![Login page](https://i.imgur.com/tjsNn13.jpg)
+
+Continue past the tips screen and you will be greeted by the homepage featuring a rocket ship. If you go ahead and click the "Get Started" button, the website will lead you to the page where we will add our application details.
+
+![AdMob Landing Page](https://i.imgur.com/cSEYXO1.jpg)
+
+For our purposes, we will be selecting Android as our platform, but do note the same services are offered for iOS, albeit with slight differences in some areas. Next, we will also need to specify if our app has been published on the app store yet, and then hit "Continue".
+
+![New application landing page](https://i.imgur.com/lAcP1Bj.jpg)
+This next screen requires you to input your app name, which is required (and will be automatically filled if you selected that your app has already been published in the previous step). Google also offers a powerful suite of user metrics tools, which you can either opt in or out of here.
+
+![User metrics page](https://i.imgur.com/aKhEK1K.jpg)
+
+After you finish here, you will be met with the overview screen for your new application, from which you can view metrics, add ad units, or access a whole host of other settings. Later when you want to publish your app, you will need to add your real AdMob app ID to your Android Manifest in order to show real ads and monetize your application. Click on the "Apps" option in the left sidebar, and from that menu select "View all apps". On the next screen you will be able to see a list of all the apps connected to your AdMob account, as well as their respective app IDs. This is the ID you will need to paste into your Android Manifest file.
+
+![AdMob Home Screen](https://i.imgur.com/D28uQji.jpg) ![View all apps image](https://i.imgur.com/8M8EkOB.jpg)
+![App ID Location](https://i.imgur.com/6IfLemK.jpg)
+
+We will refer back to your Google AdMob account later in this tutorial once we have completed coding the demo application, as ad unit IDs will be needed for actual ads to be displayed. 
+
+_Special note here that it is important you do not use your actual unit IDs until your app is published to the app store, otherwise your account may be suspended!_
+
+
 ## Further Discussion & Conclusion
