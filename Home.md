@@ -108,7 +108,7 @@ We will refer back to your Google AdMob account later in this tutorial once we h
 _\*Special note here that it is important you do not use your actual unit IDs until your app is published to the app store, otherwise your account may be suspended!\*_
 
 ### Creating Our Demo App - Banner Ads
-In the first part of this tutorial/demo app, we are going to focus on _banner ads_. Banner ads allow us, as the name implies, to implement persistent ads within fragments or activities in our application. Typically you will see these kinds of ads persisting at the top or bottom of the phone screen. They can be interacted with, and will usually lead the user to the advertisers website or application page on the app store. Additionally, Google offers subtypes of banners, including SMART banners, which will also be demonstrated in this tutorial.
+In the first part of this tutorial/demo app, we are going to focus on _banner ads_. Banner ads allow us, as the name implies, to implement persistent ads within fragments or activities in our application. Typically you will see these kinds of ads persisting at the top or bottom of the phone screen. They can be interacted with, and will usually lead the user to the advertisers website or application page on the app store. Additionally, Google offers subtypes of banners, including smart banners, which will also be demonstrated in this tutorial.
 
 Instead of simply displaying the banner ad all the time, we can also dynamically implement them with view elements such as buttons (or whatever creative way you can imagine!), as will be the case in this tutorial. Since we already added the `MobileAds.initialize(this)` line of code, go ahead and add a button to your activity screen. You will also want to add an "AdView" view element to your layout, which can be found in the Palette under Google -> AdView. Make sure your AdView's visibility status is set to "Invisible" when the application is started.
 
@@ -181,6 +181,17 @@ Finally, you need to add Google's placeholder ad unit ID to your AdView element 
 As mentioned previously, for a production app you will want to replace the adUnitId with your own from the AdMob website, however we will cover this late on in the tutorial. 
 
 At this point your app should be able to successfully load and display a banner ad when the user clicks the button, so go ahead and try building your app!
+
+In order to add a smart banner ad, we can simply replicate the steps from above, except when you specify the adSize within the XMl file, you will want to set the attribute as follows:
+
+```xml
+<com.google.android.gms.ads.AdView
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    ads:adSize="SMART_BANNER"/>
+```
+
+If you follow the same steps as above with this slight change, your app should now also be able to display a smart banner. You will notice that the benefit of this banner type is that it will dynamically adapt to various display sizes, and thus fill the entire space dictated in your layout. The features of smart banners also plays nicely with varying device orientations, assuming your application's orientation is not static. Before moving on to the next part of this tutorial, make sure you add an "arrow" ImageView in the bottom-right corner of your layout. Then, grab a reference to this image in your code and set an onClickListener, and create an intent to a new activity within this listener. 
+
 
 ### Creating Our Demo App - Interstitial Ads
 
