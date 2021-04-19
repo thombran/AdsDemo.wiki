@@ -172,9 +172,10 @@ MobileAds.initialize(this) // Start up mobile ad service for this activity
 Finally, you need to add Google's placeholder ad unit ID to your AdView element within your layout XML file, as well as specify the ad size as "BANNER". Open your main activity's layout in code format instead of the design layout, and find where your AdView resides. Add these few lines of code within the AdView XML section and you will be good to go!
 
 ```xml
+<com.google.android.gms.ads.AdView
     xmlns:ads="http://schemas.android.com/apk/res-auto"
     ads:adSize="BANNER"
-    ads:adUnitId="ca-app-pub-3940256099942544/6300978111"
+    ads:adUnitId="ca-app-pub-3940256099942544/6300978111"/>
 ```
 
 As mentioned previously, for a production app you will want to replace the adUnitId with your own from the AdMob website, however we will cover this late on in the tutorial. 
