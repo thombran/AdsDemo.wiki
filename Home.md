@@ -441,6 +441,8 @@ If you start up your app again, you should now be able to display a rewarded ad 
 
 At this point you should be able to transition between the three activities in your app and load each of the three ad types detailed in this tutorial. If you have any issues with building your demo app, feel free to reference the code in this repo, or pull down the entire project.
 
+### Creating Ad Unit IDs
+
 Before finishing this tutorial with the final discussion, let's explore how to create ad unit IDs for your application through AdMob's website. Head on over to AdMob and login with your Google account. Next, from the left-hand-side of the page select Apps -> Your App Name. Click on "Ad Units" in the subsequent list underneath your app name, and then click the blue "Add ad unit" button in the center of the page.
 
 ![AdMob app sidebar menu](https://i.imgur.com/RUMqIdl.jpg) ![Add ad unit button main page](https://i.imgur.com/W0nBRrI.jpg)
