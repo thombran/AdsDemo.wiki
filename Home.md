@@ -459,7 +459,7 @@ Read on below if you would like more information regarding resources on the othe
 
 In this tutorial, we covered the basics of the Google Mobile Ads SDK including how to setup an AdMob account and getting started with an Android Kotlin project to code the demo app. The tutorial demonstrated how to implement (and examples of how to use) various ad types, including Banner, Interstitial, and Rewarded. 
 
-In addition to the aforementioned ad types, developers can also implement [native ads,](https://developers.google.com/admob/android/native/start) [rewarded interstitial](https://developers.google.com/admob/android/rewarded-interstitial), or [app open ads.](https://developers.google.com/admob/android/app-open-ads)
+In addition to the aforementioned ad types, developers can also implement [native ads,](https://developers.google.com/admob/android/native/start) [rewarded interstitial](https://developers.google.com/admob/android/rewarded-interstitial), or [app-open ads.](https://developers.google.com/admob/android/app-open-ads)
 
 Google also offers a plethora of additional resources, including documentation on [ad load erros](https://developers.google.com/admob/android/app-open-ads). Another powerful feature of the Mobile Ads SDK Google offers is something called mediation. [Mediation](https://developers.google.com/admob/android/mediate) allows for developers to send ad requests to multiple ad providers, including third-party ones. Speaking of which, here is a list of some of top alternatives to Google's Mobile Ad platform for Android:
 
